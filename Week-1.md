@@ -1,0 +1,22 @@
+# Day 1
+
+Cloning repos from GitHub automatically (certain folder, for now, trunk)
+> Not really efficient. I thought about extracting only bilingual dictionaries. I can think of it like crawler, but I haven't found a solution using GitPython. (How to go through files online without cloning). I took more time than I thought.
+
+Language codes
+> Loaded some table of language codes. Pairs are named with 2 or 3 letter codes. So I need to convert 2 to 3 letters to unify them. And function that converts them.
+
+Tags 
+> Consider POS tag as obligatory, other tags as additional. All of them will be includede in hash (string from Lemma, lang, POS, tags). The question is whether it affect search (it is possible that it cut off a lot of variants if there are a lot of tags that are different in dictionaries). Solution: check statistics, how many and what combinetions.
+
+# Day 2
+
+# Day 3
+
+# Day 4
+
+# Day 5
+
+# Day 6
+
+# Day 7
