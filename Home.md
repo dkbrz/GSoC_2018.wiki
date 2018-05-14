@@ -1,1 +1,1 @@
-Welcome to the GSoC_2018 wiki!
+# [Week 1](https://github.com/dkbrz/GSoC_2018/wiki/Week-1)
