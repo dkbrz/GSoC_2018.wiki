@@ -1,7 +1,7 @@
 # Day 1
 
 Cloning repos from GitHub automatically (certain folder, for now, trunk)
-> Not really efficient. I thought about extracting only bilingual dictionaries. I can think of it like crawler, but I haven't found a solution using GitPython. (How to go through files online without cloning). I took more time than I thought.
+> Not really efficient. I thought about extracting only bilingual dictionaries. I can think of it like crawler, but I haven't found a solution using GitPython. (How to go through files online without cloning). I took more time than I thought. In case on manual monthly update it is ok, but not good. Solution: load in particular repo and load from there. But it needs updates.
 
 Language codes
 > Loaded some table of language codes. Pairs are named with 2 or 3 letter codes. So I need to convert 2 to 3 letters to unify them. And function that converts them.
