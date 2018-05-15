@@ -15,7 +15,7 @@ Tags
 # Day 2
 
 PyGithub works.
-> Extract raw-links to all bidix. 
+> Extract raw-links to all bidixes. 
 
 Working on algorithm that loads dictionaries only to relevant pairs for developer (for two languages and nodes between).
 > Find all nodes reachable with 2-3 edges and intersect them. Motivation: paths longer than 4-6 do not make sense because percentage of errors grows. There is no such function so I try to write mine.
