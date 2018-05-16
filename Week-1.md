@@ -38,6 +38,8 @@ Analysed parser errors:
 Done evaluation how many dicts we should download to get paths of certain length (to reduce downloading and graph building time)
 
 I'm trying to make it faster, but it causes a lot of bugs.
+
+Failed to sync ipynb: some problem with certificate. I'll do it tomorrow.
 # Day 4
 
 # Day 5
