@@ -24,6 +24,18 @@ Found several bidix with parse-error raised by xml.etree.
 
 # Day 3
 
+Analysed parser errors:
+> Errors:
+>- eo-bg : strange header section with sdefs    ParseError: mismatched tag: line 10, column 4
+>- eo-fa : same, looks like < sdef n="n" > should be < sdef n="n"/>
+>- eo-pl : same
+>- fin-fra : < !-- \n {{{ Punctuatkion and stuff \n {{{ puncts --> ParseError: not well-formed (invalid token): line 152, column 4
+>- pl-lv : Possibly, not closed < alphabet > (dictionary) ParseError: mismatched tag: line 296, column 2
+>- sah-eng : " [< Russ. " in text, this is parsed as tag : ParseError: not well-formed (invalid token): line 339, column 114
+
+Done evaluation how many dicts we should download to get paths of certain length (to reduce downloading and graph building time)
+
+
 # Day 4
 
 # Day 5
