@@ -20,7 +20,9 @@ PyGithub works.
 Working on algorithm that loads dictionaries only to relevant pairs for developer (for two languages and nodes between).
 > Find all nodes reachable with 2-3 edges and intersect them. Motivation: paths longer than 4-6 do not make sense because percentage of errors grows. There is no such function so I try to write mine.
 
-Found several bidix with parse-error raised by xml.etree.
+Found several bidixes with parse-error raised by xml.etree.
+
+Also urd-pan has 2 bidixes. ?
 
 # Day 3
 
