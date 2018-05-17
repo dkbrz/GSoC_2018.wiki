@@ -41,6 +41,11 @@ I'm trying to make it faster, but it causes a lot of bugs.
 
 Failed to sync ipynb: some problem with certificate. I'll do it tomorrow.
 # Day 4
+Fixed loading function. Two variants: download all vs download some relevant for pair (we can choose maximum path x*2).
+> Maxumum path: we filter nodes that can be reached from A with 2,3,4 etc edges and the same thing for language B. It works good for languages that do not have a lot of connections. But for highly connected languages it's better to use load all.
+
+Bidix parsing.
+> Works. Not completed yet.
 
 # Day 5
 
