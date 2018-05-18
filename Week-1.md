@@ -49,6 +49,10 @@ Bidix parsing.
 
 # Day 5
 
+Fixed loading according to 2nd meeting discussion. 
+> One bug left. I'm working on it.
+> Can't use tpoic (trunk, etc) because this function in PyGithub is in development (I think it will be released soon so I'll do some minor changes later)
+
 # Day 6
 
 # Day 7
