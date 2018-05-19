@@ -54,5 +54,11 @@ Fixed loading according to 2nd meeting discussion.
 > Can't use topic (trunk, etc) because this function in PyGithub is in development (I think it will be released soon so I'll do some minor changes later)
 
 # Day 6
+It seems that I fixed that loading bug.
+
+Works good with 50 languages choice. I tried bel-rus pair.
+
+Found fast function to find possible translations. Works with cutoff (it makes sense  because we use cutoff when choosing languages).
+> But it grows really fast so using path length more than 8 is too long. 7 is 364ms in 50 language graph for word 'картошка' (that is potato is Russian), but 8 takes 6.5 s.
 
 # Day 7
