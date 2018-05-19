@@ -56,12 +56,12 @@ Fixed loading according to 2nd meeting discussion.
 # Day 6
 It seems that I fixed that loading bug.
 
-Works good with 50 languages choice. I tried bel-rus pair.
+All works good with 50 languages choice. I tried bel-rus pair.
 
-Found fast function to find possible translations. Works with cutoff (it makes sense  because we use cutoff when choosing languages).
+Found fast function to find possible translations. It works with cutoff (it makes sense  because we use cutoff when choosing languages).
 > But it grows really fast so using path length more than 8 is too long. 7 is 364ms in 50 language graph for word 'картошка' (that is potato is Russian), but 8 takes 6.5 s.
 
-Problem: if we consider all < s > tags, we get different nods for one word. For порошок (powder, dust, flour), we have порошок_n and порошок_n_m_nn, but I'm sure there is no difference. But these are separate nodes in graph. It affects results.
+Problem: if we consider all < s > tags, we get different nodes for one word. For порошок (powder, dust, flour), we have порошок_n and порошок_n_m_nn, but I'm sure there is no difference. But these are separate nodes in graph. It affects results.
 > For pronoun ты (you) there are: {rus_ты_n,
  rus_ты_prn,
  rus_ты_prn-pers,
