@@ -74,4 +74,4 @@ Testing.
 
 Note: think about relevant/not relevant attributes. How to distinguish them?
 
-Found bug when parsing multiwords.
+Found bug when parsing multiwords. Update: fixed
