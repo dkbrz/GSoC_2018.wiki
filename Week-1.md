@@ -69,3 +69,9 @@ Problem: if we consider all < s > tags, we get different nodes for one word. For
  rus_ты_prn-pers-p2-mf-sg-gen}
 
 # Day 7
+
+Testing.
+
+Note: think about relevant/not relevant attributes. How to distinguish them?
+
+Found bug when parsing multiwords.
