@@ -1,2 +1,3 @@
 # [Jupyter Notebook with my code](https://github.com/dkbrz/GSoC_2018/blob/master/Project.ipynb)
 ## [Week 1](https://github.com/dkbrz/GSoC_2018/wiki/Week-1)
+## [Week 2](https://github.com/dkbrz/GSoC_2018/wiki/Week-2)
