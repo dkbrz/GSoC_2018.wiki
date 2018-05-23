@@ -10,8 +10,8 @@ Worked with multiple tags (the problem is very serious, but I did't find a solut
 
 # Day 3
 
-Work on evalution. First step: check manually, look at translations and check whether they are adequate or not. I took eng-rus, because I know them better than other pairs. It takes a lot of time to run all word in dictionary.
-> The second step will be comparing with actual translation (but the problem with mismatching tags arises again). So the point is to work on tag solving
+Work on evalution. First step: check manually, look at translations and check whether they are adequate or not. I took eng-rus, because I know them better than other pairs. It takes a lot of time to run all words in dictionary.
+> The second step will be comparing with actual translation (but the problem with mismatching tags arises again). So the point is to work on tag solving.
 
 # Day 4
 # Day 5
