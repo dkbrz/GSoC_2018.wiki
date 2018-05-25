@@ -14,6 +14,14 @@ Work on evalution. First step: check manually, look at translations and check wh
 > The second step will be comparing with actual translation (but the problem with mismatching tags arises again). So the point is to work on tag solving.
 
 # Day 4
+Looked at those examples. Not so good, but many relevant.
+
+Thought about tag solving.
+
 # Day 5
+
+I wrote tag solving. Works +- fast, but needs testing on whole set of languages. Numbers are very promising. But It will take more time to load graph.
+> I'll test and check timing tomorrow. I don't understand some numbers on Russian, but I will look closer on it.
+
 # Day 6
 # Day 7
