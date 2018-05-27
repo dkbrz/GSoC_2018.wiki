@@ -23,5 +23,7 @@ Thought about tag solving.
 I wrote tag solving. Works +- fast, but needs testing on whole set of languages. Numbers are very promising. But It will take more time to load graph.
 > I'll test and check timing tomorrow. I don't understand some numbers on Russian, but I will look closer on it.
 
-# Day 6
-# Day 7
+# Day 6-7
+
+I'm working on tag solving. I wrote node loading but there is a mistake in saving tags that I need to fix
+> There are some warnings from generators, I'll check them later.
