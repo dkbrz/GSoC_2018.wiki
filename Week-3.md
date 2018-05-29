@@ -4,8 +4,8 @@ Work on step-by-step architecture to separate loading, preparation so to build g
 
 # Day 2
 
-The idea is to rewrite dictionaries with all possible tags to unify nodes and load graph from one file (and not to preprocess data every time). But while doing this some enciding errors appear (which probably took place in previous editions too).
-> Jos├й instead of José
+The idea is to rewrite dictionaries with all possible tags to unify nodes and load graph from one file (and not to preprocess data every time). But while doing this some encoding errors appear (which probably took place in previous editions too).
+> Jos├й instead of José.
 
 # Day 3
 # Day 4
