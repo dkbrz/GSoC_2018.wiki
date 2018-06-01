@@ -20,4 +20,5 @@ Applying search according to changes.
 
 Problem: ces-ces dictionary and. In case of no differentiation there are some errors. Should we condsider these dictionaries or not?
 # Day 6
+TO DO: check certain words and decide about ces
 # Day 7
