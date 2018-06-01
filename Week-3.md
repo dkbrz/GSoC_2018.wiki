@@ -17,5 +17,7 @@ Solved time problem (but it still takes a lot, but one-time), encoding (utf-16 t
 Loading graph from one file. Fast. 400k word pairs in 40 s
 
 Applying search according to changes.
+
+Problem: ces-ces dictionary and. In case of no differentiation there are some errors. Should we condsider these dictionaries or not?
 # Day 6
 # Day 7
