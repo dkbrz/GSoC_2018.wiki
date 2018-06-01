@@ -12,5 +12,10 @@ The idea is to rewrite dictionaries with all possible tags to unify nodes and lo
 Fixed by working with utf-16 (at least files show properly). Build loading file (takes a lot of time). I'm thinking about how to reduce time.
 
 # Day 5
+Solved time problem (but it still takes a lot, but one-time). Solved encoding (utf-16 then converting file back to utf-8)
+
+Loading graph from one file. Fast. 400k word pairs in 40 s
+
+Applying search according to changes.
 # Day 6
 # Day 7
