@@ -4,7 +4,8 @@ I read NetworkX docs to find ideas for efficient search
 
 # Day 3
 
-TO DO: code som variants
+New variants appeared to be slow. I reduced number of final candidates by choosing 20 that have shortest minimum path.
+> The problem is in potential candidates. Cutoff 4 works good (with reducing 0.5-1.5 s), but with 5+ it takes several second. So the first phase is slow. The point is to check whether 4 is ok and if there are only few candidates widen the search.
 
 # Day 4 - 5
 
