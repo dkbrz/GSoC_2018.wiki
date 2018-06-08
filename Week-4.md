@@ -11,6 +11,8 @@ New variants appeared to be slow. I reduced number of final candidates by choosi
 
 TO DO: testing
 
+I wrote some testing with 100 random words. It doesn't work well (I have to check where is the problem).
+
 # Day 6 - 7
 
 TO DO: evaluation
