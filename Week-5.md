@@ -12,7 +12,8 @@ Finished file importing. Testing all steps.
 
 Added new list of candidates to lemma search. It works faster. Testing.
 
-==============================================================================
+=================================================
+
 TO DO: 
 
 1. evaluation as a module (finish)
