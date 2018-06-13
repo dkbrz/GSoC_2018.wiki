@@ -8,8 +8,19 @@ Finished file importing. Testing all steps.
 2. Tried to compress data (turned out to be not efficient)
 3. Changed nx function for searching for possible nodes that can be reached in order to speed up search. It works.
 
-TO DO: add to search function
+# Day 3
 
+Added new list of candidates to lemma search. It works faster. Testing.
+
+==============================================================================
+TO DO: 
+
+1. evaluation as a module (finish)
+2. look at all simple paths function and try to optimize it for current task
+3. think about filtering possible candidates (store dictionary or not)
+4. implement function that sorts results as an external (just like in sklearn) for further experiments
+5. load different language pairs for testing
+6. test on more familiar pairs (fra-rus, rus-eng) 
 
 Problems:
 
