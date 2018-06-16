@@ -1,4 +1,4 @@
-#Day 1-2
+# Day 1-2
 
 I read NetworkX docs to find ideas for efficient search
 
