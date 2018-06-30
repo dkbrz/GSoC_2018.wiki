@@ -19,4 +19,4 @@ Language ranking:
 So now we can choose how many languages we want to use and do not edit configuration file manually.
 
 
-I tested on spa-eng. +4% (40-> 44)
+I tested on spa-eng. +4% (40-> 44). For less popular languages this will be more significant.
