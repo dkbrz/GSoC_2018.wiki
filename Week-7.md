@@ -20,3 +20,16 @@ So now we can choose how many languages we want to use and do not edit configura
 
 
 I tested on spa-eng. +4% (40-> 44). For less popular languages this will be more significant.
+
+# Day 7
+
+I tested on some language pairs and get very different results.
+
+- if there is only no alternative paths - 0
+- there are some laguages that are leaves (paths like A-B-C-D-C-E) exist and do not increase quality
+
+
+Changes:
+
+- Take 300 shortest paths and rank languages as their best occurrence (best path) - so not all languages will be in the list, but those (up to 50?) will be most relevant
+
