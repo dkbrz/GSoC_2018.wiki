@@ -33,3 +33,4 @@ Changes:
 
 - Take 300 shortest paths and rank languages as their best occurrence (best path) - so not all languages will be in the list, but those (up to 50?) will be most relevant
 
+I started making evaluation of how many words can be added (have some translation). I can't comment results cause I need to look at some numbers, because there are a lot of errors and I need to figure out what is it.
