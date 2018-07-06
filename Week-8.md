@@ -10,6 +10,21 @@ So they are 3 words, not 1 just like names (anthroponym, cognomen etc - they for
 
 Huge error percentage means a lot of variants when we have a lot of language pairs with this language (but that is not the rule - FRA has no many if we check (cat-fra)).
 
+# Day 2
+
+Fixed bugs in metric, started search improvement.
+
+# Day 3
+
+Tried to change graph to work with weight. I postponed this task because the most important is fixing language ranking and better evaluation.
+
+# Day 4
+
+Example ipynb with comments and test. Fixing ranking.
+
+# Day 5
+
+New evaluation (precision, recall, f1).
 
 # Later this week
 
