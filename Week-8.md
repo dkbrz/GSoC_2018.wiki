@@ -26,10 +26,6 @@ Example ipynb with comments and test. Fixing ranking.
 
 New evaluation (precision, recall, f1).
 
-# Later this week
+# Day 6
 
-TO DO: 
-
-1. go back to search, look at translations. Set weights to word pairs according to weights we had on previous step - experiment
-2. analyse paths for translations, cutoffs, variance of lengths of all simple paths from A to B where B is one of possible translations
-3. add metrics, try them
+Added weights to edges. But it doesn't improve search quality. I ran some tests. Now I ran total *addtion* function to know how many entries we can add. It takes a lot of time. Perhaps, all night.
