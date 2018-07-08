@@ -29,3 +29,7 @@ New evaluation (precision, recall, f1).
 # Day 6
 
 Added weights to edges. But it doesn't improve search quality. I ran some tests. Now I ran total *addtion* function to know how many entries we can add. It takes a lot of time. Perhaps, all night.
+
+# Day 7
+
+Well, an error with one file occured and I need to run it again.
