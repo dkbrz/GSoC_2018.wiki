@@ -32,4 +32,6 @@ Added weights to edges. But it doesn't improve search quality. I ran some tests.
 
 # Day 7
 
-Well, an error with one file occured and I need to run it again.
+Well, an error with one file occured and I need to run it again. It's not ready yet.
+
+I thought about why weighted graph (the one with words) isn't better that not weighted. I think that there is no difference in via what language we traslate because if some translation is there than it is good. There is no difference in paths through better or worse dictionaries. So these weights are relevant only for language selection. After that only combinations of path lenghts matter.
