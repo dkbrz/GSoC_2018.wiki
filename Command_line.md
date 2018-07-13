@@ -76,7 +76,6 @@ Then look at translations
 ```
 python command_line.py translation_test <lang1> <lang2> <n=10>
 python command_line.py translation_test eng spa 
-python command_line.py translation_test eng spa 10
 ```
 It loads dictionaries for these languages and builds a graph (<= 2 min)
 
