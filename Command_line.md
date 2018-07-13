@@ -66,9 +66,10 @@ python command_line.py translation_test eng spa 10
 ```
 It loads dictionaries for these languages and builds a graph
 
-Then there is while True loop where you can write lemma and get translations:
+Then there is while True loop where you can write lemma (after ":") and get translations:
 ```
-
+lemma target_language topn: <lemma> <target> <topn=5>
+lemma target_language topn: casa eng 10
 ```
 
 Exit is ctrl+C or anything. That's not good, I'll find better option.
