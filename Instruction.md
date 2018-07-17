@@ -1,0 +1,89 @@
+# Instruction
+
+To use this tool in command line use **graph.py**:
+
+1. Clone repo and add 'secure.json' for Github (this library work only with authentification).
+
+2. Set Github account to download all dictionaries (this library work only with authentification).
+```
+python graph.py github <username> <password>
+```
+2. In this repo run code from steps below:
+
+**You can download or use dictionaries on your computer**
+
+3. Download bilingual dictionaries (7-10 min)
+```
+python graph.py download
+```
+4. Create list of dictionaries that will be used for translation.
+
+Option 1: if you downloaded them:
+```
+python graph.py list
+```
+Option 2: search for dictionaries in some folder. Give some folder name:
+```
+python graph.py list --path C:/
+```
+Option 3: manually create 'filelist.txt' and write dictionaries absolute paths.
+
+6. Preprocess all bilingual ones (1:30-1:45 h)
+```
+python graph.py preprocessing
+```
+
+**Working with languages**
+
+7. Configuration file (list of relevant languages). In general, it's better to write in order like in existing dictionary name
+```
+python graph.py config <lang1> <lang2>
+```
+Example: 
+```
+python graph.py config eng spa
+```
+
+7. Loading file (contains edges in graph)
+```
+python graph.py load_file <lang1> <lang2>
+```
+Example: 
+```
+python graph.py load_file eng spa
+```
+
+8. Evaluation (precision, recall, f1):
+```
+python graph.py eval <lang1> <lang2> <n=10> <cutoff=4> <n_iter=3> <topn=None (auto)>
+```
+- n : number of best languages to use
+- cutoff : how long paths we use (4 recommended) (max)
+- n_iter : how many iterations of evaluation (word are random so there are some minor differences in results)
+- topn : how many top results for each word we consider to be right (default=None - all that in auto mode, 1 - only best match is right and other variants that can be showed - no)
+
+Example (with default) (with set parameters)
+```
+python graph.py eval eng spa
+python graph.py eval eng spa --n 10 --cutoff 4 --n_iter  10 --topn 1
+```
+9. Check how many entries we can add (one-side for 2 languages)
+```
+python graph.py add <lang1> <lang2> <n=10> <cutoff=4>
+```
+```
+python graph.py add eng spa
+python graph.py add eng spa --n 10 --cutoff 4
+```
+
+11. Create preview file with translations coefficients:
+```
+python graph.py preview eng spa
+python graph.py preview eng spa --topn 10 --cutoff 4
+```
+
+12. Convert it into dix format (one section):
+```
+python graph.py convert <lang1> <lang2>
+python graph.py convert eng spa
+```
