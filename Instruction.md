@@ -28,6 +28,8 @@ python graph.py list --path C:/
 ```
 Option 3: manually create 'filelist.txt' and write dictionaries absolute paths.
 
+If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function
+
 6. Preprocess all bilingual ones (1:30-1:45 h)
 ```
 python graph.py preprocessing
