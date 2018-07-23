@@ -89,3 +89,9 @@ python graph.py preview eng spa --topn 10 --cutoff 4
 python graph.py convert <lang1> <lang2>
 python graph.py convert eng spa
 ```
+
+13. Merge dialects
+
+```
+python graph.py merge --lang1 spa --lang2 cat cat_val_uni
+```
