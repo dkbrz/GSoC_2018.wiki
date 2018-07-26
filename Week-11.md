@@ -4,18 +4,14 @@ Finishing and checking dialect splitting
 
 Merging files (write attributes vr and vl for dialects)
 
-## Day 2
+## Day 2-4
 
-Documentation
-
-## Day 3
-
-Finishing beta-version of docs.
-
+- Documentation
+- Finishing beta-version of docs.
+- Wrote all docstring
 
 **TO DO**
 
-- parameters in docs
 - more examples
-- cheak instruction
+- short instruction
 - add lemma search in command-line
