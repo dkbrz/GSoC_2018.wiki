@@ -8,7 +8,7 @@ Merging files (write attributes vr and vl for dialects)
 
 - Documentation
 - Finishing beta-version of docs.
-- Wrote all docstring
+- Wrote all docstrings
 
 **TO DO**
 
