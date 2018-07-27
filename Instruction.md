@@ -1,5 +1,21 @@
 # Instruction
 
+## Installing
+
+Libraries:
+
+Requests, NetworkX, Github, tqdm
+
+```
+pip install requests
+pip install networkx
+pip install pygithub
+pip install tqdm
+```
+
+***
+
+
 To use this tool in command line use **graph.py**:
 
 1. Clone repo and add 'secure.json' for Github (this library work only with authentification).
