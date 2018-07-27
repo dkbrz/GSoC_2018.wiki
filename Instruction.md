@@ -31,6 +31,22 @@ python graph.py github <username> <password>
 ```
 python graph.py download
 ```
+
+After running this you'll see:
+```
+...$ python graph.py download
+2018-07-27 13:59:51,702 | INFO : Started downloading
+```
+This will take several minutes. Meanwhile you can open this directory and find new 'ditionaries' folder where all files will appear (about 290 files).
+
+```
+...$ python graph.py download
+2018-07-27 13:59:51,702 | INFO : Started downloading
+2018-07-27 14:03:34,294 | INFO : Finished downloading
+```
+
+Now all files are downloaded.
+
 4. Create list of dictionaries that will be used for translation.
 
 Option 1: if you downloaded them:
@@ -45,11 +61,18 @@ Option 3: manually create 'filelist.txt' and write dictionaries absolute paths.
 
 If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function
 
-6. Preprocess all bilingual ones (1:30-1:45 h)
+6. Preprocess all bilingual ones (1:30-2 h)
 ```
 python graph.py preprocessing
 ```
-
+Normal work looks like this:
+```
+C:\Users\Glaz\Documents\GitHub\GSoC_2018>python graph.py preprocessing
+2018-07-27 14:05:38,581 | INFO : Started monolingual dictionaries
+2018-07-27 14:10:21,849 | INFO : Finished monolingual dictionaries
+2018-07-27 14:10:21,883 | INFO : Started bilingual dictionaries
+ 15%|█████▊                                 | 43/288 [11:41<1:06:34, 16.31s/it]
+```
 **Working with languages**
 
 7. Configuration file (list of relevant languages). In general, it's better to write in order like in existing dictionary name
