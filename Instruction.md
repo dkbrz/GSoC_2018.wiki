@@ -62,6 +62,9 @@ Option 3: manually create 'filelist.txt' and write dictionaries absolute paths.
 If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function
 
 6. Preprocess all bilingual ones (1:30-2 h)
+
+If you know for sure what set of dictionaries you want to use, edit filelist.txt and delete those that are not relevant. This will shorten time of preprocessing. In case you are not sure, using all files is strongly recommended.
+
 ```
 python graph.py preprocessing
 ```
@@ -73,6 +76,7 @@ C:\Users\Glaz\Documents\GitHub\GSoC_2018>python graph.py preprocessing
 2018-07-27 14:10:21,883 | INFO : Started bilingual dictionaries
  15%|█████▊                                 | 43/288 [11:41<1:06:34, 16.31s/it]
 ```
+
 **Working with languages**
 
 7. Configuration file (list of relevant languages). In general, it's better to write in order like in existing dictionary name
