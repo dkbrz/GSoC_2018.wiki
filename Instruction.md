@@ -95,3 +95,22 @@ python graph.py convert eng spa
 ```
 python graph.py merge --lang1 spa --lang2 cat cat_val_uni
 ```
+
+
+**Example lemma search**
+
+Example:
+```
+python graph.py merge eng spa --lang spa --words casa
+```
+
+This will show variants of translation for Spanish 'casa'
+
+- lang1, lang2 - languages
+- --config - start from creating configuration file
+- --load - start from creating loading file with existing configuration file
+- --cutoff - cutoff
+- --topn - topn parameter (int or None by default 'auto' mode)
+- --n - if create loading file, how many top languages we use
+- # not ready--file - write in file (name)
+- --words - list of words (just write them with spaces between)
