@@ -112,5 +112,5 @@ This will show variants of translation for Spanish 'casa'
 - --cutoff - cutoff
 - --topn - topn parameter (int or None by default 'auto' mode)
 - --n - if create loading file, how many top languages we use
-- # not ready--file - write in file (name)
+- (not ready) --file - write in file (name)
 - --words - list of words (just write them with spaces between)
