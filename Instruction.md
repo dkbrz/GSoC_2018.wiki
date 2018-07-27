@@ -2,9 +2,9 @@
 
 ## Installing
 
-Libraries:
+Please mind Python version! In this case **Python3**
 
-Requests, NetworkX, Github, tqdm
+Libraries: Requests, NetworkX, Github, tqdm
 
 ```
 pip install requests
@@ -12,7 +12,6 @@ pip install networkx
 pip install pygithub
 pip install tqdm
 ```
-
 ***
 
 
