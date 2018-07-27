@@ -4,7 +4,11 @@
 
 Please mind Python version! In this case **Python3**
 
-Libraries: Requests, NetworkX, Github, tqdm
+Libraries: 
+- Requests : downloading dictionaries and working with Github
+- Github : working with Github
+- tqdm : progress bars
+- NetworkX : graph library
 
 ```
 pip install requests
