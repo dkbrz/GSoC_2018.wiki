@@ -167,8 +167,13 @@ Result (eng-spa-config):
 1.0451794809559942	cos	:	eng ita cos spa
 1.051048358042505	dan	:	eng nor dan deu spa
 ```
+**Step 6**
 
-7. Loading file (contains edges in graph)
+- Time : several seconds
+- Changed files : -
+- New files : <lang1>-<lang2> file
+
+Loading file (contains edges in graph)
 ```
 python graph.py load_file <lang1> <lang2>
 ```
@@ -176,8 +181,21 @@ Example:
 ```
 python graph.py load_file eng spa
 ```
+eng-spa loading file:
+```
+...
+	eng	dispensary	n$n-sg	spa	ambulatorio	n$n-m
+LR	eng	dispensation	n	spa	administración	n-f$n$n-f-sg
+...
+```
 
-8. Evaluation (precision, recall, f1):
+**Additional : evaluation**
+
+- Time : ?
+- Changed files : config file (new), loading file (new)
+- New files : -
+
+Evaluation (precision, recall, f1):
 ```
 python graph.py eval <lang1> <lang2> <n=10> <cutoff=4> <n_iter=3> <topn=None (auto)>
 ```
@@ -191,6 +209,18 @@ Example (with default) (with set parameters)
 python graph.py eval eng spa
 python graph.py eval eng spa --n 10 --cutoff 4 --n_iter  10 --topn 1
 ```
+
+Normal work:
+```
+$ python graph.py eval eng spa
+2018-07-28 20:09:08,797 | INFO : Start ~ 20 s
+2018-07-28 20:09:28,174 | INFO : Initialization 1 ~ 1 min
+100%|██████████████████████████████████████| 1000/1000 [02:49<00:00,  5.91it/s]
+N=1000
+Precision : 0.9811912225705329, recall : 0.939, f1-score : 0.9596320899335717
+...
+```
+
 9. Check how many entries we can add (one-side for 2 languages)
 ```
 python graph.py add <lang1> <lang2> <n=10> <cutoff=4>
