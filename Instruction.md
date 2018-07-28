@@ -41,6 +41,10 @@ This instrument works with Apertium bilingual dictionaries. It is recommended to
 
 **Step 1**
 
+- Time : 2 min
+- Changed files : download.txt
+- New files : -
+
 download.txt file contains list of bilingual dictionaries from Apertium Github.
 
 Option 1: you have Github account and you want absolutely up-to-date list of dictionaries.
@@ -62,6 +66,10 @@ $ python graph.py update <your username> <your password>
 Option 2: you don't have Github account or you're ok with current list of ditionaries. You skip updating and go to the next step.
 
 **Step 2**
+
+- Time : 5-6 min
+- Changed files : -
+- New files : 'dictionaries' folder with bilingual dictionaries
 
 Now you have list of dictionaries that will be downloaded. Just run the code below. It takes urls from download.txt and saves dictionaries in a new folder ('dictionaries').
 
@@ -85,6 +93,10 @@ Now all files are downloaded.
 
 ## Step 3 : choose languages
 
+- Time : several seconds (if default), longer if user directory is used
+- Changed files : -
+- New files : filelist.txt
+
 Create list of dictionaries that will be used for translation.
 
 Option 1: if you downloaded them:
@@ -99,7 +111,11 @@ Option 3: manually create 'filelist.txt' and write dictionaries absolute paths.
 
 If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function
 
-6. Preprocess all bilingual ones (1:30-2 h)
+# Step 4 : preprocessing
+
+- Time : 2 h
+- Changed files : -
+- New files : 'parsed' folder with changed bilingual dictionaries and 'monodix' folder with monolingual dictionaries containing all words of this language
 
 If you know for sure what set of dictionaries you want to use, edit filelist.txt and delete those that are not relevant. This will shorten time of preprocessing. In case you are not sure, using all files is strongly recommended.
 
@@ -115,15 +131,37 @@ C:\Users\Glaz\Documents\GitHub\GSoC_2018>python graph.py preprocessing
  15%|█████▊                                 | 43/288 [11:41<1:06:34, 16.31s/it]
 ```
 
-**Working with languages**
+## Step 5-
 
-7. Configuration file (list of relevant languages). In general, it's better to write in order like in existing dictionary name
+**Step 5**
+- Time : several seconds
+- Changed files : -
+- New files : <lang1>-<lang2>-config file
+
+Configuration file (list of relevant languages). In general, it's better to write in order like in existing dictionary name
+
 ```
 python graph.py config <lang1> <lang2>
 ```
 Example: 
 ```
 python graph.py config eng spa
+```
+Result (eng-spa-config):
+```
+0.22082497988083025	eng	:	eng spa
+0.22082497988083025	spa	:	eng spa
+0.424779904070416	cat	:	eng cat spa
+0.44444829199452307	epo	:	eng epo spa
+0.4520428069728663	glg	:	eng glg spa
+0.4675262097740345	ita	:	eng ita spa
+0.4679562192970136	fra	:	eng fra spa
+...
+0.7466386679162069	rus	:	eng rus epo spa
+0.7557074698418498	lat	:	eng lat spa
+...
+1.0451794809559942	cos	:	eng ita cos spa
+1.051048358042505	dan	:	eng nor dan deu spa
 ```
 
 7. Loading file (contains edges in graph)
@@ -163,7 +201,13 @@ python graph.py add eng spa --n 10 --cutoff 4
 python graph.py preview eng spa
 python graph.py preview eng spa --topn 10 --cutoff 4
 ```
-
+Normal work:
+```
+$ python graph.py preview eng spa
+2018-07-28 17:34:06,891 | INFO : Initialization (~1 min)
+100%|███████████████████████| 241407/241407 [01:45<00:00, 2296.07it/s]
+  4%|█▌                     | 6065/136182 [00:03<01:12, 1806.89it/s]
+```
 12. Convert it into dix format (one section):
 ```
 python graph.py convert <lang1> <lang2>
