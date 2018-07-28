@@ -1,12 +1,12 @@
 # Instruction
 
-## Installing
+## Step 0 : installing
 
 Please mind Python version! In this case **Python3**
 
 Libraries: 
-- Requests : downloading dictionaries and working with Github
-- Github : working with Github
+- Requests : downloading dictionaries and working with Github (downloading)
+- Github : working with Github (downloading)
 - tqdm : progress bars
 - NetworkX : graph library
 
@@ -18,40 +18,74 @@ pip install tqdm
 ```
 ***
 
+Clone repository.
 
+Files:
+```
+/tool/
+|--- __init__.py
+|--- data.py   # some additional data  (language codes, wrong filenames)
+|--- docs.md   # markdown file with function descriptions
+|--- func.py   # main file with functions
+
+.gitignore     # gitignore
+README.md      # readme
+download.txt   # list of files if one doesn't have Github account for updating
+graph.py       # command line interface
+```
 To use this tool in command line use **graph.py**:
 
-1. Clone repo and add 'secure.json' for Github (this library work only with authentification).
+This instrument works with Apertium bilingual dictionaries. It is recommended to download all dictionaries, but you can use those that you have locally.
 
-2. Set Github account to download all dictionaries (this library work only with authentification).
+## Step2 1-2 : downloading
+
+**Step 1**
+
+download.txt file contains list of bilingual dictionaries from Apertium Github.
+
+Option 1: you have Github account and you want absolutely up-to-date list of dictionaries.
+
+You need to update this list. Github has API that allows going through repositories. Number of non-authorized queries is very small (60) and there is no way to make it.
 ```
-python graph.py github <username> <password>
+python graph.py update <username> <password>
 ```
-2. In this repo run code from steps below:
+Your username and password isn't stored. Actions:
+- get list of Apertium repositories
+- get list of contents for each repository
 
-**You can download or use dictionaries on your computer**
+After running you'll see this:
+```
+$ python graph.py update <your username> <your password>
+4%|██▌                          | 21/490 [00:04<01:44,  4.48it/s]
+```
 
-3. Download bilingual dictionaries (7-10 min)
+Option 2: you don't have Github account or you're ok with current list of ditionaries. You skip updating and go to the next step.
+
+**Step 2**
+
+Now you have list of dictionaries that will be downloaded. Just run the code below. It takes urls from download.txt and saves dictionaries in a new folder ('dictionaries').
+
 ```
 python graph.py download
 ```
 
 After running this you'll see:
 ```
-...$ python graph.py download
-2018-07-27 13:59:51,702 | INFO : Started downloading
+$ python graph.py download
+  6%|███                           | 18/293 [00:09<02:26,  1.87it/s]
 ```
 This will take several minutes. Meanwhile you can open this directory and find new 'ditionaries' folder where all files will appear (about 290 files).
 
 ```
-...$ python graph.py download
-2018-07-27 13:59:51,702 | INFO : Started downloading
-2018-07-27 14:03:34,294 | INFO : Finished downloading
+$ python graph.py download
+100%|███████████████████████████| 293/293 [02:38<00:00,  1.85it/s]
 ```
 
 Now all files are downloaded.
 
-4. Create list of dictionaries that will be used for translation.
+## Step 3 : choose languages
+
+Create list of dictionaries that will be used for translation.
 
 Option 1: if you downloaded them:
 ```
