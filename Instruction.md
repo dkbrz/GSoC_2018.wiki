@@ -111,7 +111,7 @@ Option 3: manually create 'filelist.txt' and write dictionaries absolute paths.
 
 If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function
 
-# Step 4 : preprocessing
+## Step 4 : preprocessing
 
 - Time : 2 h
 - Changed files : -
@@ -139,6 +139,10 @@ C:\Users\Glaz\Documents\GitHub\GSoC_2018>python graph.py preprocessing
 - New files : <lang1>-<lang2>-config file
 
 Configuration file (list of relevant languages). In general, it's better to write in order like in existing dictionary name
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=$$&space;x&space;=&space;\frac&space;1{&space;log10(&space;10&space;&plus;&space;DictionaryLength&space;)}$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$&space;x&space;=&space;\frac&space;1{&space;log10(&space;10&space;&plus;&space;DictionaryLength&space;)}$$" title="$$ x = \frac 1{ log10( 10 + DictionaryLength )}$$" /></a>
+
+Dictionary length = BothSides + 0.5 * LR + 0.5 * RL
 
 ```
 python graph.py config <lang1> <lang2>
@@ -197,6 +201,9 @@ python graph.py add eng spa --n 10 --cutoff 4
 ```
 
 11. Create preview file with translations coefficients:
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" title="$$\sum_{i=1}^{number of simple paths} \exp^{-len(path_i)}$$" /></a>
+
 ```
 python graph.py preview eng spa
 python graph.py preview eng spa --topn 10 --cutoff 4
