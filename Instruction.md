@@ -131,7 +131,7 @@ C:\Users\Glaz\Documents\GitHub\GSoC_2018>python graph.py preprocessing
  15%|█████▊                                 | 43/288 [11:41<1:06:34, 16.31s/it]
 ```
 
-## Step 5-
+## Step 5-8
 
 **Step 5**
 - Time : several seconds
@@ -189,9 +189,76 @@ LR	eng	dispensation	n	spa	administración	n-f$n$n-f-sg
 ...
 ```
 
-**Additional : evaluation**
+**Step 7*
 
-- Time : ?
+- Time : ~ 5 min
+- Changed files : -
+- New files : <lang1>-<lang2>-preview file
+
+Create preview file with translations coefficients:
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" title="$$\sum_{i=1}^{number of simple paths} \exp^{-len(path_i)}$$" /></a>
+
+```
+python graph.py preview eng spa
+python graph.py preview eng spa --topn 10 --cutoff 4
+```
+Normal work:
+```
+$ python graph.py preview eng spa
+2018-07-28 17:34:06,891 | INFO : Initialization (~1 min)
+100%|███████████████████████| 241407/241407 [01:45<00:00, 2296.07it/s]
+  4%|█▌                     | 6065/136182 [00:03<01:12, 1806.89it/s]
+```
+
+Preview file:
+```
+New Delhi	np	Nueva Delhi	np	0.049787068367863944	0
+oblivion	n	olvido	n	0.4074898724158772	0.4142278194149627
+```
+First line means that there is a path from 'New Delhi' to 'Nueva Delhi', but only in this direction. Second line means mutual paths with good coefficient.
+
+**Step 8**
+
+- Time : ~ several seconds
+- Changed files : -
+- New files : <lang1>-<lang2>-new file
+
+Convert preview file into dix format (one section):
+```
+python graph.py convert <lang1> <lang2>
+python graph.py convert eng spa
+```
+
+This creates result section for bilingual dictionary (example with 2 sords above):
+```
+<section>
+    <e r="RL"><p><l>New Delhi<s n="np" /></l><r>Nueva Delhi<s n="np" /></r></p></e>
+    <e><p><l>oblivion<s n="n" /></l><r>olvido<s n="n" /></r></p></e>
+</section>
+```
+
+***
+## Additional functions:
+
+**Merging dialects**
+
+- Time : ~ several seconds
+- Changed files : -
+- New files : <LANG1>-<LANG2> file
+
+If you used dialect splitting you can merge these languages: 
+```
+python graph.py merge --lang1 spa --lang2 cat cat_val_uni
+```
+
+This creates file with several sections with specified dialect tags.
+
+***
+
+**Evaluation**
+
+- Time : 4 min for each iteration
 - Changed files : config file (new), loading file (new)
 - New files : -
 
@@ -221,7 +288,13 @@ Precision : 0.9811912225705329, recall : 0.939, f1-score : 0.9596320899335717
 ...
 ```
 
-9. Check how many entries we can add (one-side for 2 languages)
+**Addition**
+
+- Time : 4 min for each iteration
+- Changed files : config file (new), loading file (new)
+- New files : -
+
+Check how many entries we can add (one-side for 2 languages)
 ```
 python graph.py add <lang1> <lang2> <n=10> <cutoff=4>
 ```
@@ -230,33 +303,15 @@ python graph.py add eng spa
 python graph.py add eng spa --n 10 --cutoff 4
 ```
 
-11. Create preview file with translations coefficients:
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" title="$$\sum_{i=1}^{number of simple paths} \exp^{-len(path_i)}$$" /></a>
-
-```
-python graph.py preview eng spa
-python graph.py preview eng spa --topn 10 --cutoff 4
-```
 Normal work:
 ```
-$ python graph.py preview eng spa
-2018-07-28 17:34:06,891 | INFO : Initialization (~1 min)
-100%|███████████████████████| 241407/241407 [01:45<00:00, 2296.07it/s]
-  4%|█▌                     | 6065/136182 [00:03<01:12, 1806.89it/s]
+$ python graph.py add eng spa
+2018-07-29 10:22:13,878 | INFO : Initialization ~ 1 min
+100%|████████████████████████████████| 241407/241407 [00:24<00:00, 9662.90it/s]
+eng->spa    Exist: 29483, failed: 19083, NEW: 15077 +51.0%, NA: 177764
+100%|████████████████████████████████| 136182/136182 [00:29<00:00, 4682.65it/s]
+spa->eng    Exist: 30342, failed: 63086, NEW: 19197 +63.0%, NA: 23557
 ```
-12. Convert it into dix format (one section):
-```
-python graph.py convert <lang1> <lang2>
-python graph.py convert eng spa
-```
-
-13. Merge dialects
-
-```
-python graph.py merge --lang1 spa --lang2 cat cat_val_uni
-```
-
 
 **Example lemma search**
 
