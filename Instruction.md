@@ -37,7 +37,7 @@ To use this tool in command line use **graph.py**:
 
 This instrument works with Apertium bilingual dictionaries. It is recommended to download all dictionaries, but you can use those that you have locally.
 
-## Step2 1-2 : downloading
+## Step 1-2 : downloading
 
 **Step 1**
 
@@ -53,7 +53,7 @@ You need to update this list. Github has API that allows going through repositor
 ```
 python graph.py update <username> <password>
 ```
-Your username and password isn't stored. Actions:
+Your username and password isn't stored it is used one time. Actions:
 - get list of Apertium repositories
 - get list of contents for each repository
 
@@ -63,15 +63,17 @@ $ python graph.py update <your username> <your password>
 4%|██▌                          | 21/490 [00:04<01:44,  4.48it/s]
 ```
 
-Option 2: you don't have Github account or you're ok with current list of ditionaries. You skip updating and go to the next step.
+Option 2: you don't have Github account or you're ok with current list of dictionaries. You skip updating and go to the next step.
 
 **Step 2**
 
-- Time : 5-6 min
+- Time : 3 min
 - Changed files : -
 - New files : 'dictionaries' folder with bilingual dictionaries
 
 Now you have list of dictionaries that will be downloaded. Just run the code below. It takes urls from download.txt and saves dictionaries in a new folder ('dictionaries').
+
+If you don't want to download all dictionaries (you want to use certain list of dictionaries) you can edit download.txt and save only those you want to use and then run the code.
 
 ```
 python graph.py download
@@ -82,7 +84,7 @@ After running this you'll see:
 $ python graph.py download
   6%|███                           | 18/293 [00:09<02:26,  1.87it/s]
 ```
-This will take several minutes. Meanwhile you can open this directory and find new 'ditionaries' folder where all files will appear (about 290 files).
+This will take several minutes. Meanwhile you can open this directory and find new 'ditionaries' folder where all files appear (about 290 files).
 
 ```
 $ python graph.py download
@@ -103,13 +105,13 @@ Option 1: if you downloaded them:
 ```
 python graph.py list
 ```
-Option 2: search for dictionaries in some folder. Give some folder name:
+Option 2: search for dictionaries in some local folder. Give some folder name:
 ```
 python graph.py list --path C:/
 ```
-Option 3: manually create 'filelist.txt' and write dictionaries absolute paths.
+Option 3: manually create 'filelist.txt' and write absolute paths to these ditionaries.
 
-If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function
+If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function. This will divide files, e.g. spa-cat -> spa-cat + spa-val 
 
 ## Step 4 : preprocessing
 
@@ -117,7 +119,7 @@ If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' 
 - Changed files : -
 - New files : 'parsed' folder with changed bilingual dictionaries and 'monodix' folder with monolingual dictionaries containing all words of this language
 
-If you know for sure what set of dictionaries you want to use, edit filelist.txt and delete those that are not relevant. This will shorten time of preprocessing. In case you are not sure, using all files is strongly recommended.
+If you know for sure what set of dictionaries you want to use, edit filelist.txt and delete those that are not relevant. This will shorten time of preprocessing. In case you are not sure, using all files is recommended.
 
 ```
 python graph.py preprocessing
@@ -138,11 +140,13 @@ C:\Users\Glaz\Documents\GitHub\GSoC_2018>python graph.py preprocessing
 - Changed files : -
 - New files : <lang1>-<lang2>-config file
 
-Configuration file (list of relevant languages). In general, it's better to write in order like in existing dictionary name
+Configuration file (list of relevant languages). It's better to write in order like in existing dictionary name.
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=$$&space;x&space;=&space;\frac&space;1{&space;log10(&space;10&space;&plus;&space;DictionaryLength&space;)}$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$&space;x&space;=&space;\frac&space;1{&space;log10(&space;10&space;&plus;&space;DictionaryLength&space;)}$$" title="$$ x = \frac 1{ log10( 10 + DictionaryLength )}$$" /></a>
 
-Dictionary length = BothSides + 0.5 * LR + 0.5 * RL
+where Dictionary length = BothSides + 0.5 * LR + 0.5 * RL
+
+It uses these coefficients as edge length. Languages in result file are nodes from top-300 best (shortest) paths between two languages. The length of shortest path with this language is its coefficient by which these languages are sorted. This is used in 'auto' mode when you don't manually select languages and use recommended.
 
 ```
 python graph.py config <lang1> <lang2>
@@ -173,13 +177,14 @@ Result (eng-spa-config):
 - Changed files : -
 - New files : <lang1>-<lang2> file
 
-Loading file (contains edges in graph)
+Loading file (contains edges in graph). This file contains information for a graph used in translation.
 ```
-python graph.py load_file <lang1> <lang2>
+python graph.py load_file <lang1> <lang2> <n=10>
 ```
 Example: 
 ```
 python graph.py load_file eng spa
+python graph.py load_file eng spa --n 10
 ```
 eng-spa loading file:
 ```
@@ -195,7 +200,7 @@ LR	eng	dispensation	n	spa	administración	n-f$n$n-f-sg
 - Changed files : -
 - New files : <lang1>-<lang2>-preview file
 
-Create preview file with translations coefficients:
+Creates preview file with translations coefficients:
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" title="$$\sum_{i=1}^{number of simple paths} \exp^{-len(path_i)}$$" /></a>
 
@@ -203,6 +208,23 @@ Create preview file with translations coefficients:
 python graph.py preview eng spa
 python graph.py preview eng spa --topn 10 --cutoff 4
 ```
+
+Topn - number of best translations for a word. 
+
+Default 'auto' mode (from docstrings)
+```
+    "auto"
+    
+    If there are 10+ candidates returns those that have coefficient
+    more than average. Usually there are top variants and other
+    variants have very low coefficient. So it filters relevant
+    candidates based on particular case coefficients
+    
+    If there are less than 10 candidates, adds coefficients with
+    minimal coefficient to get more reliable data. And then it returns
+    same top candidates.
+```
+
 Normal work:
 ```
 $ python graph.py preview eng spa
@@ -210,6 +232,8 @@ $ python graph.py preview eng spa
 100%|███████████████████████| 241407/241407 [01:45<00:00, 2296.07it/s]
   4%|█▌                     | 6065/136182 [00:03<01:12, 1806.89it/s]
 ```
+
+Here you can see a large difference in number of words in dictionaries. It can be explained as more variance in tags in English or there are more words because there are a lot of dictionaries. There are also a lot of names and other proper nouns in good languages.
 
 Preview file:
 ```
@@ -315,12 +339,9 @@ spa->eng    Exist: 30342, failed: 63086, NEW: 19197 +63.0%, NA: 23557
 
 **Example lemma search**
 
-Example:
-```
-python graph.py merge eng spa --lang spa --words casa
-```
-
-This will show variants of translation for Spanish 'casa'
+- Time : 1 min + some time (seconds) for translation
+- Changed files : -
+- New files : some output file or no files (if stdout)
 
 - lang1, lang2 - languages
 - --config - start from creating configuration file
@@ -329,4 +350,54 @@ This will show variants of translation for Spanish 'casa'
 - --topn - topn parameter (int or None by default 'auto' mode)
 - --n - if create loading file, how many top languages we use
 - (not ready) --file - write in file (name)
-- --words - list of words (just write them with spaces between)
+- --input - file with words one per line or with spaces
+- --output - output file, default=sys.stdout
+
+Example:
+```
+python graph.py example eng spa --lang spa --input input.txt --output output.txt
+```
+
+input.txt
+```
+casa
+sangre
+frutilla
+```
+
+Command line:
+```
+$ python graph.py example eng spa --lang spa --input input.txt --output output.txt
+2018-07-30 11:36:13,198 | INFO : Initialization ~1 min
+2018-07-30 11:37:12,922 | INFO : Translating
+100%|████████████████████████████████████████████| 3/3 [00:00<00:00,  7.08it/s]
+```
+
+output.txt
+```
+Lemma: casa
+		 spa$casa$[n-f-ND]
+eng$home$[n_n-sg]	0.08379690677106663
+eng$house$[n-ND]	0.049787068367863944
+eng$house$[n_n-sg]	0.0404276819945128
+eng$publisher$[n_n-ND]	0.03852947988599058
+
+		 spa$casa$[n-f_n_n-f-sg]
+eng$house$[n_n-sg]	1.438577234023077
+eng$home$[n_n-sg]	1.330046844771966
+
+---------------------------------------------
+Lemma: sangre
+		 spa$sangre$[n-f_n_n-f-sg]
+eng$blood$[n_n-unc]	1.109995929768636
+
+		 spa$sangre$[n-f-ND]
+eng$blood$[n_n-unc]	0.052005373884161515
+eng$blood$[n-ND]	0.049787068367863944
+
+---------------------------------------------
+Lemma: frutilla
+---------------------------------------------
+```
+
+If only input file is specified, this output file content is printed in stdout
