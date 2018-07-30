@@ -349,7 +349,6 @@ spa->eng    Exist: 30342, failed: 63086, NEW: 19197 +63.0%, NA: 23557
 - --cutoff - cutoff
 - --topn - topn parameter (int or None by default 'auto' mode)
 - --n - if create loading file, how many top languages we use
-- (not ready) --file - write in file (name)
 - --input - file with words one per line or with spaces
 - --output - output file, default=sys.stdout
 
