@@ -343,6 +343,8 @@ spa->eng    Exist: 30342, failed: 63086, NEW: 19197 +63.0%, NA: 23557
 - Changed files : -
 - New files : some output file or no files (if stdout)
 
+Arguments:
+
 - lang1, lang2 - languages
 - --config - start from creating configuration file
 - --load - start from creating loading file with existing configuration file
