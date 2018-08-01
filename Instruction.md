@@ -45,7 +45,12 @@ This instrument works with Apertium bilingual dictionaries. It is recommended to
 - Changed files : download.txt
 - New files : -
 
-download.txt file contains list of bilingual dictionaries from Apertium Github.
+download.txt file contains list of urls of bilingual dictionaries from Apertium Github:
+```
+https://raw.githubusercontent.com/apertium/apertium-afr-nld/master/apertium-afr-nld.afr-nld.dix
+https://raw.githubusercontent.com/apertium/apertium-ara-heb/master/apertium-ara-heb.ara-heb.dix
+...
+```
 
 Option 1: you have Github account and you want absolutely up-to-date list of dictionaries.
 
@@ -84,7 +89,7 @@ After running this you'll see:
 $ python graph.py download
   6%|███                           | 18/293 [00:09<02:26,  1.87it/s]
 ```
-This will take several minutes. Meanwhile you can open this directory and find new 'ditionaries' folder where all files appear (about 290 files).
+This will take several minutes. Meanwhile you can open this directory and find new 'diсtionaries' folder where all files appear (about 290 files).
 
 ```
 $ python graph.py download
@@ -113,6 +118,12 @@ Option 3: manually create 'filelist.txt' and write absolute paths to these ditio
 
 If you want to specify dialects (por, nor, cat, eng) then add '--dialects True' to this function. This will divide files, e.g. spa-cat -> spa-cat + spa-val 
 
+Result example (filelist.txt):
+```
+C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-afr-nld.afr-nld.dix
+C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-ara-heb.ara-heb.dix
+```
+
 ## Step 4 : preprocessing
 
 - Time : 2 h
@@ -133,7 +144,7 @@ C:\Users\Glaz\Documents\GitHub\GSoC_2018>python graph.py preprocessing
  15%|█████▊                                 | 43/288 [11:41<1:06:34, 16.31s/it]
 ```
 
-## Step 5-8
+## Step 5-8 : working with language pair
 
 **Step 5**
 - Time : several seconds
@@ -240,7 +251,7 @@ Preview file:
 New Delhi	np	Nueva Delhi	np	0.049787068367863944	0
 oblivion	n	olvido	n	0.4074898724158772	0.4142278194149627
 ```
-First line means that there is a path from 'New Delhi' to 'Nueva Delhi', but only in this direction. Second line means mutual paths with good coefficient.
+First line means that there is a path from 'New Delhi' to 'Nueva Delhi', but only in this direction. Second line means mutual paths with good coefficient. You can edit tags where there are different variants (n$n-f).
 
 **Step 8**
 
