@@ -126,7 +126,7 @@ C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-ara-heb.ara-heb.dix
 
 ## Step 4 : preprocessing
 
-- Time : 2 h
+- Time : 15 min
 - Changed files : -
 - New files : 'parsed' folder with changed bilingual dictionaries and 'monodix' folder with monolingual dictionaries containing all words of this language
 
@@ -137,11 +137,12 @@ python graph.py preprocessing
 ```
 Normal work looks like this:
 ```
-C:\Users\Glaz\Documents\GitHub\GSoC_2018>python graph.py preprocessing
-2018-07-27 14:05:38,581 | INFO : Started monolingual dictionaries
-2018-07-27 14:10:21,849 | INFO : Finished monolingual dictionaries
-2018-07-27 14:10:21,883 | INFO : Started bilingual dictionaries
- 15%|█████▊                                 | 43/288 [11:41<1:06:34, 16.31s/it]
+$ python graph.py preprocessing
+2018-08-04 21:39:18,174 | INFO : Started monolingual dictionaries
+100%|███████████████████████████████████████████████| 145/145 [03:14<00:00,  1.34s/it]
+2018-08-04 21:42:32,682 | INFO : Finished monolingual dictionaries
+2018-08-04 21:42:32,683 | INFO : Started bilingual dictionaries
+  6%|██▉                                             | 18/289 [00:30<07:45,  1.72s/it]
 ```
 
 ## Step 5-8 : working with language pair
