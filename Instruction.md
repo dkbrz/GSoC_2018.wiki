@@ -123,6 +123,26 @@ Result example (filelist.txt):
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-afr-nld.afr-nld.dix
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-ara-heb.ara-heb.dix
 ```
+** Option **
+- Time : several seconds
+- Changed files : -
+- New files : <LANG1>-<LANG2>-recommend file
+
+You can preproess only those files that you can use in further translation. Preliminary recommendations:
+```
+python graph.py recommend eng spa
+```
+Bilingual dictionaries are sorted by similar principle as in config below, but less in a less accurate way - only number of lines in file is taken into consideration. But it works fine.
+
+File looks like filelist.txt and its content can be pasted into filelist.txt to make preprocessing faster.
+```
+C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-en-es.en-es.dix
+C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-en-gl.en-gl.dix
+C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-es-gl.es-gl.dix
+C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-eng-cat.eng-cat.dix
+C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-spa-cat.spa-cat.dix
+...
+```
 
 ## Step 4 : preprocessing
 
