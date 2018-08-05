@@ -123,7 +123,7 @@ Result example (filelist.txt):
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-afr-nld.afr-nld.dix
 C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-ara-heb.ara-heb.dix
 ```
-** Option **
+**Option**
 - Time : several seconds
 - Changed files : -
 - New files : <LANG1>-<LANG2>-recommend file
