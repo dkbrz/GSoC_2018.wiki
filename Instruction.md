@@ -136,11 +136,11 @@ Bilingual dictionaries are sorted by similar principle as in config below, but l
 
 File looks like filelist.txt and its content can be pasted into filelist.txt to make preprocessing faster.
 ```
-C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-en-es.en-es.dix
-C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-en-gl.en-gl.dix
-C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-es-gl.es-gl.dix
-C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-eng-cat.eng-cat.dix
-C:/Users/Glaz/Documents/GitHub/GSoC_2018/dictionaries/apertium-spa-cat.spa-cat.dix
+C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-en-es.en-es.dix
+C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-en-gl.en-gl.dix
+C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-es-gl.es-gl.dix
+C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-eng-cat.eng-cat.dix
+C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-spa-cat.spa-cat.dix
 ...
 ```
 
