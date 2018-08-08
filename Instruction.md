@@ -434,3 +434,47 @@ Lemma: frutilla
 ```
 
 If only input file is specified, this output file content is printed in stdout
+
+**Choosing parameters**
+
+- Time : from several minutes (depending on how many combinations of parameters)
+- Changed or new files : config file (new), loading file (new)
+
+Evaluation (precision, recall, f1) + addition:
+```
+python graph.py eval <lang1> <lang2> <n=10> <cutoff=4> <topn=None (auto)>
+```
+- n : number of best languages to use
+- cutoff : how long paths we use (max)
+- topn : how many top results for each word we consider to be right (default=None - all that in auto mode, 1 - only best match is right and other variants that can be showed - no) ('auto' mode is always added)
+
+Example (with default) (with set parameters)
+```
+python graph.py grid eng spa --n 3 5 7 9 12 --cutoff 2 3 4 5 --topn 1 2 5
+```
+
+Normal work:
+```
+$ python graph.py grid eng spa --n 3 5 7 9 12 --cutoff 2 3 4 5 --topn 1 2 5
+n: 3    cutoff: 2
+eng->spa    Exist: 29422, failed: 14818, NEW: 4497 +15.0%, NA: 197440
+spa->eng    Exist: 30331, failed: 26858, NEW: 4187 +14.0%, NA: 74806
+topn: 1  N items: 1000          Precision : 0.8942505133470225, recall : 0.871, f1-score : 0.8824721377912866
+topn: 2  N items: 1000          Precision : 0.9565656565656566, recall : 0.947, f1-score : 0.9517587939698493
+topn: 5  N items: 1000          Precision : 0.9622833843017329, recall : 0.944, f1-score : 0.9530540131246845
+topn: None       N items: 1000          Precision : 0.10256410256410256, recall : 0.004, f1-score : 0.0076997112608277185
+===============================================================
+... some combinations...
+===============================================================
+n: 9    cutoff: 4
+eng->spa    Exist: 29422, failed: 19166, NEW: 15030 +51.0%, NA: 182559
+spa->eng    Exist: 30331, failed: 62037, NEW: 18644 +61.0%, NA: 25170
+topn: 1  N items: 1000          Precision : 0.8862660944206009, recall : 0.826, f1-score : 0.855072463768116
+topn: 2  N items: 1000          Precision : 0.9614583333333333, recall : 0.923, f1-score : 0.9418367346938776
+topn: 5  N items: 1000          Precision : 0.9905759162303664, recall : 0.946, f1-score : 0.9677749360613811
+topn: None       N items: 1000          Precision : 0.9728317659352143, recall : 0.931, f1-score : 0.9514563106796118
+===============================================================
+
+... etc...
+
+```
