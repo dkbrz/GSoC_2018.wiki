@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/apertium/apertium-ara-heb/master/apertium-ara-
 
 Option 1: you have Github account and you want absolutely up-to-date list of dictionaries.
 
-You need to update this list. Github has API that allows going through repositories. Number of non-authorized queries is very small (60) and there is no way to make it.
+You need to update this list. Github has API that allows going through repositories. Number of non-authorized queries is very small (60) and there is no way to make it without authentification.
 ```
 python graph.py update <username> <password>
 ```
@@ -78,7 +78,7 @@ Option 2: you don't have Github account or you're ok with current list of dictio
 
 Now you have list of dictionaries that will be downloaded. Just run the code below. It takes urls from download.txt and saves dictionaries in a new folder ('dictionaries').
 
-If you don't want to download all dictionaries (you want to use certain list of dictionaries) you can edit download.txt and save only those you want to use and then run the code.
+If you don't want to download all dictionaries (you want to use certain list of dictionaries) you can edit download.txt and save only those you want to use and then run the code below.
 
 ```
 python graph.py download
@@ -96,9 +96,11 @@ $ python graph.py download
 100%|███████████████████████████| 293/293 [02:38<00:00,  1.85it/s]
 ```
 
-Now all files are downloaded.
+Now all files are downloaded and stored in 'dictionaries' folder.
 
 ## Step 3 : choose languages
+
+Only some ditionaries will be used for translation (2-40 dictionaries). They link different languages and form a graph with languages as nodes and dictionaries as edges. This step helps to choose a group of languages that are in best paths between languages in language pair we want to translate.
 
 - Time : several seconds (if default), longer if user directory is used
 - Changed files : -
@@ -132,7 +134,7 @@ You can preproess only those files that you can use in further translation. Prel
 ```
 python graph.py recommend eng spa
 ```
-Bilingual dictionaries are sorted by similar principle as in config below, but less in a less accurate way - only number of lines in file is taken into consideration. But it works fine.
+Bilingual dictionaries are sorted by similar principle as in **config** below, but less in a less accurate way - only number of lines in file is taken into consideration. But it works fine.
 
 File looks like filelist.txt and its content can be pasted into filelist.txt to make preprocessing faster.
 ```
@@ -148,7 +150,7 @@ C:/Users/Username/Documents/GSoC_2018/dictionaries/apertium-spa-cat.spa-cat.dix
 
 - Time : 15 min
 - Changed files : -
-- New files : 'parsed' folder with changed bilingual dictionaries and 'monodix' folder with monolingual dictionaries containing all words of this language
+- New files : 'parsed' folder with changed bilingual dictionaries and 'monodix' folder with artificial monolingual dictionaries containing all words of this language that appear in all bilingual dictionaries.
 
 If you know for sure what set of dictionaries you want to use, edit filelist.txt and delete those that are not relevant. This will shorten time of preprocessing. In case you are not sure, using all files is recommended.
 
@@ -163,6 +165,18 @@ $ python graph.py preprocessing
 2018-08-04 21:42:32,682 | INFO : Finished monolingual dictionaries
 2018-08-04 21:42:32,683 | INFO : Started bilingual dictionaries
   6%|██▉                                             | 18/289 [00:30<07:45,  1.72s/it]
+```
+
+Monoligual dictionary:
+```
+courage	n$n-m$n-m-ND
+à partir de maintenant	adv
+```
+
+Bilingual dictionary:
+```
+LR	fra	affaisser	vblex	spa	hundir	vblex
+	fra	affamé	adj$adj-GD-ND	spa	hambriento	adj$adj-GD-ND
 ```
 
 ## Step 5-8 : working with language pair
@@ -209,7 +223,7 @@ Result (eng-spa-config):
 - Changed files : -
 - New files : <lang1>-<lang2> file
 
-Loading file (contains edges in graph). This file contains information for a graph used in translation.
+Loading file (contains edges in graph). This file contains information for a graph used in translation. It just merges all bilingual preprocessed files into one to make loading a graph more convenient. N - parameter that says how many top languages from config we take (because we use all bilingual dictionaries where both side are from this top set of languages).
 ```
 python graph.py load_file <lang1> <lang2> <n=10>
 ```
@@ -235,6 +249,8 @@ LR	eng	dispensation	n	spa	administración	n-f$n$n-f-sg
 Creates preview file with translations coefficients:
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" target="_blank"><img src="https://latex.codecogs.com/gif.latex?$$\sum_{i=1}^{number&space;of&space;simple&space;paths}&space;\exp^{-len(path_i)}$$" title="$$\sum_{i=1}^{number of simple paths} \exp^{-len(path_i)}$$" /></a>
+
+If there are a lot of short paths this translation is good and reliable. In case we have only one long path we can't really trust this translation.
 
 ```
 python graph.py preview eng spa
@@ -280,7 +296,7 @@ First line means that there is a path from 'New Delhi' to 'Nueva Delhi', but onl
 - Changed files : -
 - New files : <lang1>-<lang2>-new file
 
-Convert preview file into dix format (one section):
+Converts preview file into dix format (one section):
 ```
 python graph.py convert <lang1> <lang2>
 python graph.py convert eng spa
@@ -371,6 +387,8 @@ spa->eng    Exist: 30342, failed: 63086, NEW: 19197 +63.0%, NA: 23557
 
 **Example lemma search**
 
+This function gives an example of how words might be translated. You set parameters, give words (in file). It prints all variants of translation (top-N) wiht all possible tags for this lemma. This helps to see what you can expect from this language pair.
+
 - Time : 1 min + some time (seconds) for translation
 - Changed files : -
 - New files : some output file or no files (if stdout)
@@ -436,6 +454,8 @@ Lemma: frutilla
 If only input file is specified, this output file content is printed in stdout
 
 **Choosing parameters**
+
+If you want to choose parameters like cutoff, number of languages and top-N number you can run grid search with all combinations of parameters. It shows how many entries you can add, precision, recall and f1-score.
 
 - Time : from several minutes (depending on how many combinations of parameters)
 - Changed or new files : config file (new), loading file (new)
